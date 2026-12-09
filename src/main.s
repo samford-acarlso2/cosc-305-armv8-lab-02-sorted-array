@@ -3,8 +3,49 @@
 .global main
 .type main, %function
 main:
-    // TODO: replace this branch with your implementation.
-    b not_implemented
+    stp x29, x30, [sp, #-16]!
+    mov x29, sp
+
+    // load arguments
+    adr x0, demo_array
+
+    adr x4, demo_length
+    ldr x1, [x4]
+
+    adr x5, demo_capacity
+    ldr x2, [x5]
+
+    mov x3, #5
+
+    // run insert 5 procedure
+    bl insert
+
+    // update demo length
+    adr x4, demo_length
+    str x0, [x4]
+
+    // reload arguments
+    adr x0, demo_array
+
+    adr x4, demo_length
+    ldr x1, [x4]
+
+    mov x2, #0
+
+    // delete 0 from array
+    bl delete
+
+    // update array length
+    adr x4, demo_length
+    str x0, [x4]
+
+
+    done:
+        ldp x29, x30, [sp], #16
+        mov x0, #0
+        ret
+
+
 .size main, .-main
 .section .note.GNU-stack,"",@progbits
 

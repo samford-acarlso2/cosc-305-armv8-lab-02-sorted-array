@@ -3,3 +3,6 @@ build/
 core
 core.*
 .gdb_history
+
+# QEMU core dumps
+*.core
